@@ -1,0 +1,3 @@
+Hello world! This is a test file for the backupertocloud sync demo.
+Time: 2026-05-29
+Status: OK
