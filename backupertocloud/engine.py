@@ -58,6 +58,21 @@ class SyncEngine:
         if self.progress_callback:
             self.progress_callback(status, details)
 
+        # Append operation events to local operations.log
+        from datetime import datetime
+        log_dir = Path.home() / ".backupertocloud"
+        log_dir.mkdir(parents=True, exist_ok=True)
+        log_file_path = log_dir / "operations.log"
+        
+        timestamp = datetime.now().isoformat()
+        log_msg = f"[{timestamp}] Status: {status} | Details: {details}\n"
+        try:
+            with open(log_file_path, "a", encoding="utf-8") as f:
+                f.write(log_msg)
+        except OSError as e:
+            # Silently print warning to prevent crashing the sync run
+            print(f"Warning: Failed to write to operation log file: {e}")
+
     def sync_all(self) -> None:
         """Syncs all configured folders."""
         self._log("sync_start", {"total_folders": len(self.config.folders)})
