@@ -179,6 +179,12 @@ class GDriveStorageClient:
         if files:
             file_id = files[0]["id"]
             self.service.files().update(fileId=file_id, media_body=media).execute()
+            # Clean up duplicate files with the same name in this parent directory
+            for extra in files[1:]:
+                try:
+                    self.service.files().delete(fileId=extra["id"]).execute()
+                except Exception:
+                    pass
         else:
             body = {"name": filename, "parents": [parent_id]}
             self.service.files().create(body=body, media_body=media).execute()
