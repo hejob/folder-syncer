@@ -55,6 +55,7 @@ graph TD
   - `upload_file(local_path: str, remote_path: str)`
   - `delete_object(remote_path: str)`
 - **`GDriveStorageClient`**: Production Google Drive client using personal OAuth 2.0. Stores user credentials token in `~/.backupertocloud/token.json`.
+  * *Duplicate Prevention*: Because Google Drive identifies files by unique IDs and permits multiple files in the same directory to share the same name, `GDriveStorageClient` automatically deletes legacy duplicate files with the same name during a file upload/update to maintain a clean 1:1 local-to-cloud mapping.
 - **`MockStorageClient`**: Simulated offline storage client using a local folder (`./mock_gcs/`).
 
 ### 3. OAuth Authentication & Token Management
